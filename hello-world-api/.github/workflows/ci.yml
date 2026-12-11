@@ -1,0 +1,21 @@
+name: CI Pipeline for test repository
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    install:
+        name: Install Dependencies
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v5
+            - name: Set up Node.js
+              uses: actions/setup-node@v5
+              with:
+                node-version: '24'
+            - name: Install Dependencies
+              run: npm install
+              
